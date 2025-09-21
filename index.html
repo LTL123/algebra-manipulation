@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebraic Manipulation Introduction - Grade 7 Math Problems</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #4a5568;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.2em;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #2d3748;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .problem {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .problem:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-number {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .problem-content {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .answer-space {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border: 2px dashed #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            min-height: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .answer-space:hover {
+            background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
+            border-color: #38b2ac;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 178, 172, 0.3);
+        }
+
+        .answer-space::before {
+            content: "Click to reveal answer 点击显示答案";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #667eea;
+            font-style: italic;
+            font-size: 0.9em;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .answer-space.revealed::before {
+            display: none;
+        }
+
+        .answer-space.revealed {
+            background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);
+            border-color: #38a169;
+            border-style: solid;
+        }
+
+        .answer-content {
+            display: none;
+            font-weight: bold;
+            color: #22543d;
+            font-size: 1.1em;
+        }
+
+        .answer-space.revealed .answer-content {
+            display: block;
+        }
+
+        .instructions {
+            background: #e6fffa;
+            border: 1px solid #81e6d9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .instructions h3 {
+            color: #234e52;
+            margin-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .easy { background: #c6f6d5; color: #22543d; }
+        .medium { background: #fed7d7; color: #742a2a; }
+        .hard { background: #fbb6ce; color: #702459; }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Algebraic Manipulation Introduction</h1>
+            <p>Grade 7 Mathematics </p>
+        </div>
+
+        <div class="section">
+            <div class="instructions">
+                <h3>Instructions:</h3>
+                <ul>
+                    <li>Simplify each algebraic expression 化简代数式</li>
+                    <li>Show all your working steps 展示所有工作步骤</li>
+                    <li>Combine like terms where possible 合并同类项</li>
+                    <li>Use the distributive property when needed 当需要时使用分配律</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Section A: Combining Like Terms 合并同类项</h2>
+            <div class="grid">
+                <div class="problem">
+                    <div class="difficulty-badge easy">Easy</div>
+                    <div class="problem-number">Problem 1</div>
+                    <div class="problem-content">
+                        Simplify 化简代数式: $3x + 5x - 2x$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$6x$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge easy">Easy</div>
+                    <div class="problem-number">Problem 2</div>
+                    <div class="problem-content">
+                        Simplify 化简代数式: $7y - 3y + 4y$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$8y$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge medium">Medium</div>
+                    <div class="problem-number">Problem 3</div>
+                    <div class="problem-content">
+                        Simplify 化简代数式: $4a + 3b - 2a + 5b$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$2a + 8b$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge medium">Medium</div>
+                    <div class="problem-number">Problem 4</div>
+                    <div class="problem-content">
+                        Simplify 化简代数式: $6x^2 + 3x - 2x^2 + 7x$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$4x^2 + 10x$</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Section B: Distributive Property 分配律</h2>
+            <div class="grid">
+                <div class="problem">
+                    <div class="difficulty-badge easy">Easy</div>
+                    <div class="problem-number">Problem 5</div>
+                    <div class="problem-content">
+                        Expand: $3(x + 4)$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$3x + 12$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge easy">Easy</div>
+                    <div class="problem-number">Problem 6</div>
+                    <div class="problem-content">
+                        Expand 展开: $-2(y - 5)$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$-2y + 10$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge medium">Medium</div>
+                    <div class="problem-number">Problem 7</div>
+                    <div class="problem-content">
+                        Expand 展开: $4(2x + 3y - 1)$ 
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$8x + 12y - 4$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge medium">Medium</div>
+                    <div class="problem-number">Problem 8</div>
+                    <div class="problem-content">
+                        Expand 展开: $-3(4a - 2b + 6)$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$-12a + 6b - 18$</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Section C: Mixed Operations 混合运算</h2>
+            <div class="grid">
+                <div class="problem">
+                    <div class="difficulty-badge medium">Medium</div>
+                    <div class="problem-number">Problem 9</div>
+                    <div class="problem-content">
+                        Simplify 化简代数式: $2(x + 3) + 4x$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$6x + 6$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge medium">Medium</div>
+                    <div class="problem-number">Problem 10</div>
+                    <div class="problem-content">
+                        Simplify 化简代数式: $5(2y - 1) - 3y$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$7y - 5$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge hard">Hard</div>
+                    <div class="problem-number">Problem 11</div>
+                    <div class="problem-content">
+                        Simplify 化简代数式: $3(x + 2) + 2(x - 4)$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$5x - 2$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge hard">Hard</div>
+                    <div class="problem-number">Problem 12</div>
+                    <div class="problem-content">
+                        Simplify 化简: $4(2a + 3b) - 2(a - b)$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$6a + 14b$</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Section D: Advanced Problems</h2>
+            <div class="grid">
+                <div class="problem">
+                    <div class="difficulty-badge hard">Hard</div>
+                    <div class="problem-number">Problem 13</div>
+                    <div class="problem-content">
+                        Simplify 化简: $2x^2 + 3(x^2 - 2x) + 4x$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$5x^2 - 2x$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge hard">Hard</div>
+                    <div class="problem-number">Problem 14</div>
+                    <div class="problem-content">
+                        Simplify 化简: $5(2y + 1) - 3(y - 2) + 4y$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$11y + 11$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge hard">Hard</div>
+                    <div class="problem-number">Problem 15</div>
+                    <div class="problem-content">
+                        Simplify 化简: $3(x^2 + 2x - 1) - 2(x^2 - x + 3)$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$x^2 + 8x - 9$</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="difficulty-badge hard">Hard</div>
+                    <div class="problem-number">Problem 16</div>
+                    <div class="problem-content">
+                        Simplify 化简: $4(3a - 2b + 1) + 2(a + 3b - 2) - 5a$
+                    </div>
+                    <div class="answer-space">
+                        <div class="answer-content">$9a + 2b$</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Challenge Problems</h2>
+            <div class="problem">
+                <div class="difficulty-badge hard">Challenge</div>
+                <div class="problem-number">Problem 17</div>
+                <div class="problem-content">
+                    A rectangle has length $(3x + 2)$ and width $(2x - 1)$. 
+                    <br>Write an expression for the perimeter and the area, and simplify them.写出周长和面积的表达式并化简。
+                    <br><em>Hint: Perimeter = 2(length + width), Area = length * width</em>
+                </div>
+                <div class="answer-space">
+                    <div class="answer-content">Perimeter: $2(3x + 2) + 2(2x - 1) = 10x + 2$<br>Area: $6x^2+x-2 $</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="difficulty-badge hard">Challenge</div>
+                <div class="problem-number">Problem 18</div>
+                <div class="problem-content">
+                    If $x = 2$, find the value of $3(2x + 1) - 2(x - 3) + 4x$
+                    <br><em>First simplify the expression, then substitute the value. 先化简再带值。</em>
+                </div>
+                <div class="answer-space">
+                    <div class="answer-content">Simplified: $8x + 9$<br>When $x = 2$, the value is $25$</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Wait for the page to load completely
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all answer spaces
+            const answerSpaces = document.querySelectorAll('.answer-space');
+            
+            // Add click event listener to each answer space
+            answerSpaces.forEach(function(answerSpace) {
+                answerSpace.addEventListener('click', function() {
+                    // Toggle the revealed class
+                    this.classList.toggle('revealed');
+                    
+                    // Add a small animation effect
+                    this.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+                
+                // Add hover effect for better UX
+                answerSpace.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('revealed')) {
+                        this.style.borderColor = '#38b2ac';
+                    }
+                });
+                
+                answerSpace.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('revealed')) {
+                        this.style.borderColor = '#667eea';
+                    }
+                });
+            });
+            
+            // Re-render MathJax after answers are revealed
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                        const target = mutation.target;
+                        if (target.classList.contains('revealed') && window.MathJax) {
+                            MathJax.typesetPromise([target]).catch(function (err) {
+                                console.log('MathJax typeset error: ' + err.message);
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Observe all answer spaces for class changes
+            answerSpaces.forEach(function(answerSpace) {
+                observer.observe(answerSpace, { attributes: true });
+            });
+        });
+    </script>
+</body>
+</html>
